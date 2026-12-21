@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<program name="Synthetic CLI kit" activeKeySwitch="-1">
+  <List x:id="layers"><Layer name="Drums"><List x:id="zones">
+    <Zone rootNote="36" tune="0" startSample="0" endSample="16" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="1" highVelo="127">
+      <Attributes x:id="file" type="1" url="package://0123456789ABCDEF0123456789ABCDEF/sample.flac"/>
+    </Zone>
+  </List></Layer></List>
+</program>

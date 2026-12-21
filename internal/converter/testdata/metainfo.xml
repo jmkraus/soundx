@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaInformation>
+  <Attribute id="Package:ID" value="5FA7636B36D3A84C87F9CA080B6CACDB"/>
+  <Attribute id="Document:MimeType" value="audio/x-presonus-samplerdata"/>
+  <Attribute id="Class:ID" value="{C37BC9D1-6BD1-46A7-A60C-B13438666448}"/>
+  <Attribute id="Class:Name" value="SampleOne"/>
+  <Attribute id="Class:Category" value="AudioSynth"/>
+  <Attribute id="Class:Vendor" value="PreSonus"/>
+  <Attribute id="Document:Generator" value="Studio One"/>
+  <Attribute id="Document:Creator" value=""/>
+  <Attribute id="Document:Title" value="Ohne Titel - SampleOne"/>
+  <Attribute id="Document:Description" value=""/>
+  <Attribute id="Class:SubCategory" value=""/>
+</MetaInformation>

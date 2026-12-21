@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaInformation>
+  <Attribute id="Package:ID" value="0123456789ABCDEF0123456789ABCDEF"/>
+  <Attribute id="Class:Name" value="SampleOne"/>
+  <Attribute id="Class:ID" value="{C37BC9D1-6BD1-46A7-A60C-B13438666448}"/>
+  <Attribute id="Document:Title" value="Synthetic CLI kit"/>
+</MetaInformation>

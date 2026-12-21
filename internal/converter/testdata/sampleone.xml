@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<program name="Ohne Titel - SampleOne" preset="" generator="Studio One" category="Percussion" creator="" description="" keywords="" activeKeySwitch="-1">
+  <List x:id="layers"><Layer name="Orchestral Percussion"><List x:id="zones">
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44122" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="1" highVelo="14"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_01.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44113" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="15" highVelo="28"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_02.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44114" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="29" highVelo="42"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_03.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44137" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="43" highVelo="56"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_04.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44122" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="57" highVelo="70"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_05.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44109" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="71" highVelo="84"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_06.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44128" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="85" highVelo="98"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_07.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44127" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="99" highVelo="112"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_08.flac"/></Zone>
+    <Zone rootNote="36" tune="0" startSample="0" endSample="44112" loopStart="0" loopEnd="0" lowKey="36" highKey="36" lowVelo="113" highVelo="127"><Attributes x:id="file" type="1" url="package://5FA7636B36D3A84C87F9CA080B6CACDB/csnr_on_09.flac"/></Zone>
+  </List></Layer></List>
+</program>

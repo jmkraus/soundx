@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<parameters voiceLimit="32">
+	<Attributes x:id="midi-cc" bendRange="2"/>
+	<Attributes x:id="pitchAdsr" attack="0" hold="0" decay="20" sustain="1" release="0" operation_mode="1"/>
+	<Attributes x:id="filterAdsr" attack="0" hold="0" decay="20" sustain="1" release="0" operation_mode="1"/>
+	<Attributes x:id="adsrMain" attack="0" hold="0" decay="20" sustain="1" release="0" operation_mode="1"/>
+	<Attributes x:id="wave" transpose="0" tune="0"/>
+	<Attributes x:id="filter" active="0" type="0" clip="0" drive="0" cutoff="20000" resonance="0" keyscaling="0"
+	            velo_to_cutoff="0" compress="0"/>
+	<Attributes x:id="voiceAmp" velo_amount="1" velo_curve="0"/>
+	<Attributes x:id="modulation" pitchVeloAmount="0" pitchAdsrAmount="0" filterAdsrAmount="0"/>
+	<Attributes x:id="gui" skincolor="2"/>
+</parameters>

@@ -1,0 +1,6 @@
+<Layer name="" title="BASSDRUM 1" variation="2" enabled="1">
+  <List x:id="param-offsets">
+    <Attributes param.path="wave-amp" param.name="dbOffset" value="-7.909806728363037109375"/>
+  </List>
+  <Attributes x:id="attributes" solo="0" color="-4894401" triggerKey1="36" triggerKey2="-1" output="0" playMode="0" toggle="0" chokeGroup="-1" layerMode="0" rasterMode="0" followSongTempo="0"/>
+</Layer>

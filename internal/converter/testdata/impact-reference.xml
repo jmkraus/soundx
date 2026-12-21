@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<program name="Ohne Titel" preset="" generator="Studio One" category="" creator="" description="" keywords="" activeKeySwitch="-1">
+  <List x:id="layers">
+    <Layer name="" title="csnr_on_01" variation="2" enabled="1">
+      <Attributes x:id="attributes" solo="0" color="-4894401" triggerKey1="36" triggerKey2="-1" output="0" playMode="0" toggle="0" chokeGroup="-1" layerMode="0" rasterMode="0" followSongTempo="0"/>
+      <List x:id="zones">
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44122" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="0" highVelo="13" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_01.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44113" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="14" highVelo="27" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_02.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44114" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="28" highVelo="41" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_03.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44137" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="42" highVelo="55" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_04.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44122" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="56" highVelo="70" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_05.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44109" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="71" highVelo="84" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_06.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44128" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="85" highVelo="98" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_07.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44127" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="99" highVelo="112" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_08.flac"/></Zone>
+        <Zone rootNote="0" tune="0" fixPitch="0" startSample="0" endSample="44112" loopStart="0" loopEnd="0" lowKey="36" highKey="-1" lowVelo="113" highVelo="127" offMode="1" singleKeyMode="1"><Attributes x:id="file" type="1" url="package://AAEDDD53D280E44DADF4978064CDC4AC/csnr_on_09.flac"/></Zone>
+      </List>
+    </Layer>
+    <Layer name="" variation="2" enabled="1"><Attributes x:id="attributes" solo="0" color="0" triggerKey1="37" triggerKey2="-1" output="0" playMode="0" toggle="0" chokeGroup="-1" layerMode="0" rasterMode="0" followSongTempo="0"/></Layer>
+    <Layer name="" variation="2" enabled="1"><Attributes x:id="attributes" solo="0" color="0" triggerKey1="41" triggerKey2="-1" output="0" playMode="0" toggle="0" chokeGroup="0" layerMode="0" rasterMode="0" followSongTempo="0"/></Layer>
+  </List>
+</program>
