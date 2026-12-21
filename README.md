@@ -28,7 +28,7 @@ Use `go run . -h` for flags. `-ignore-zone-gain` is retained as a deprecated no-
 - Places common explicit gain on the pad Layer; retains mixed/partial gains on individual Zones, with a playback-verification warning.
 - Applies explicit Impact defaults, not SampleOne effects/envelopes or global parameters.
 
-**Studio One/Impact playback is not certified.** In particular, mixed zone gains, looping, tuning and choke-group behavior still need in-DAW checks. See [findings.md](findings.md) for the evidence, limitations, decisions and verification results.
+**Studio One/Impact playback is not certified.** In particular, mixed zone gains, looping, tuning and choke-group behavior still need in-DAW checks.
 
 ## Layout
 
@@ -49,6 +49,4 @@ go test -race -cover ./...
 go vet ./...
 ```
 
-**The entire `examples/` directory is optional** for building, running and testing. Nothing in production reads or embeds it. Keep the package-local `testdata/` folders to run tests: they contain small, independent XML regression references. Sample payloads and ZIP fixtures are generated during tests; real recordings are not required. Production defaults live in `internal/converter/defaults.go` and do not depend on testdata.
-
-Builds and tests have also been verified in a temporary project copy containing no examples.
+The package-local `testdata/` folders contain small, independent XML regression references. Sample payloads and ZIP fixtures are generated during tests; real recordings are not required. Production defaults live in `internal/converter/defaults.go` and do not depend on testdata.
