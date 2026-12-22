@@ -2,6 +2,14 @@
 
 A standard-library-only Go converter from SampleOne `.soundx` packages to Impact packages.
 
+This tool was originally created to bring Battery 3 kits into Impact XT using the following workflow:
+
+1. Convert Battery 3 kit files (`.kt3`) to Multisample format with [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss).
+2. Import the Multisample files into SampleOne and save them as `.soundx` packages.
+3. Use `soundx` to convert the SampleOne packages to Impact XT packages.
+
+SampleOne serves as an intermediate format because its `.soundx` structure is similar to Impact XT's.
+
 ## Build and use
 
 The module declares Go `1.27.5`.
