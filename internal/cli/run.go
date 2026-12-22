@@ -45,6 +45,9 @@ func Run(args []string, stdout, stderr io.Writer) error {
 	if *ignoreZoneGain {
 		fmt.Fprintln(stderr, "Warning: -ignore-zone-gain is deprecated and has no effect; wave-amp/dbOffset gains are preserved.")
 	}
+	for _, hint := range result.Hints {
+		fmt.Fprintln(stderr, "Hint:", hint)
+	}
 	for _, warning := range result.Warnings {
 		fmt.Fprintln(stderr, "Warning:", warning)
 	}

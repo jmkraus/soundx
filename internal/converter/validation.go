@@ -65,8 +65,8 @@ func validateZone(source fs.FS, z *soundx.Element, packageID string) (int, mappe
 		values[name] = v
 	}
 	key := values["lowKey"]
-	if key != values["highKey"] || key != values["rootNote"] {
-		return 0, result, errors.New("only single-key zones with rootNote equal to the trigger key are supported; key ranges and transposition need further Impact examples")
+	if key != values["highKey"] {
+		return 0, result, errors.New("only single-key zones with lowKey equal to highKey are supported; key ranges need further Impact examples")
 	}
 	if values["lowVelo"] > values["highVelo"] {
 		return 0, result, errors.New("reversed velocity range")
@@ -104,7 +104,7 @@ func validateZone(source fs.FS, z *soundx.Element, packageID string) (int, mappe
 	if !info.Mode().IsRegular() {
 		return 0, result, fmt.Errorf("sample %q is not a regular file", name)
 	}
-	return key, mappedZone{source: z, file: name, low: values["lowVelo"], high: values["highVelo"], gain: gain}, nil
+	return key, mappedZone{source: z, file: name, low: values["lowVelo"], high: values["highVelo"], pitch: values["rootNote"] - key, gain: gain}, nil
 }
 
 func validateZoneChildren(z *soundx.Element) (*soundx.Element, string, error) {

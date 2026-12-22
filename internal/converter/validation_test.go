@@ -8,7 +8,10 @@ import (
 func TestUnsupportedMappings(t *testing.T) {
 	for _, tc := range []struct{ name, old, replacement, message string }{
 		{"key range", `highKey="36"`, `highKey="37"`, "single-key"},
-		{"transpose", `rootNote="36"`, `rootNote="35"`, "single-key"},
+		{"missing root", `rootNote="36"`, "", "Zone.rootNote must be an integer"},
+		{"invalid root", `rootNote="36"`, `rootNote="invalid"`, "Zone.rootNote must be an integer"},
+		{"negative root", `rootNote="36"`, `rootNote="-1"`, "0..127"},
+		{"root overflow", `rootNote="36"`, `rootNote="128"`, "0..127"},
 		{"invalid tune", `tune="0"`, `tune="invalid"`, "Zone.tune must be a finite number"},
 		{"missing tune", `tune="0"`, "", "Zone.tune must be a finite number"},
 		{"NaN tune", `tune="0"`, `tune="NaN"`, "Zone.tune must be a finite number"},

@@ -18,6 +18,7 @@ type mappedZone struct {
 	file   string
 	low    int
 	high   int
+	pitch  int    // Semitones: source rootNote minus the single trigger key.
 	gain   string // Exact source value; empty means no explicit offset.
 }
 
@@ -28,6 +29,7 @@ type Result struct {
 	Zones    int
 	Pads     int
 	Warnings []string
+	Hints    []string
 }
 
 // Convert preserves zone tuning, loop points and gain metadata, and repairs
@@ -55,7 +57,7 @@ func Convert(source fs.FS) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
-	var warnings []string
+	var warnings, hints []string
 	for key := 0; key <= 127; key++ {
 		corrected, err := repairVelocityOverlaps(byKey[key])
 		if err != nil {
@@ -63,6 +65,11 @@ func Convert(source fs.FS) (*Result, error) {
 		}
 		if corrected > 0 {
 			warnings = append(warnings, fmt.Sprintf("corrected %d overlapping velocity boundaries on MIDI key %d using midpoint splits; sample selection within overlaps has changed", corrected, key))
+		}
+		for _, zone := range byKey[key] {
+			if zone.pitch != 0 {
+				hints = append(hints, fmt.Sprintf("sample %q: source rootNote=%s, lowKey=highKey=%d -> fixPitch=\"%d\" (%+d semitones); sole trigger MIDI key %d", zone.file, zone.source.Get("rootNote"), key, zone.pitch, zone.pitch, key))
+			}
 		}
 	}
 	var randomID [16]byte
@@ -79,7 +86,7 @@ func Convert(source fs.FS) (*Result, error) {
 	}
 	result := &Result{
 		Contents: soundx.Contents{XML: map[string][]byte{"parameters.xml": []byte(defaultParameters)}},
-		ID:       id, Zones: zoneCount, Pads: len(byKey), Warnings: append(warnings, gainWarnings...),
+		ID:       id, Zones: zoneCount, Pads: len(byKey), Warnings: append(warnings, gainWarnings...), Hints: hints,
 	}
 	for name, tree := range map[string]*soundx.Element{"program.xml": target, "metainfo.xml": targetMeta} {
 		data, err := soundx.EncodeXML(tree)

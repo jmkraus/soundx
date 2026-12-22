@@ -38,7 +38,7 @@ func buildImpactProgram(source *soundx.Element, byKey map[int][]mappedZone, id s
 		for _, mapped := range zones {
 			z := soundx.NewElement("Zone")
 			for _, a := range [][2]string{
-				{"rootNote", "0"}, {"tune", mapped.source.Get("tune")}, {"fixPitch", "0"},
+				{"rootNote", "0"}, {"tune", mapped.source.Get("tune")}, {"fixPitch", strconv.Itoa(mapped.pitch)},
 				{"startSample", mapped.source.Get("startSample")}, {"endSample", mapped.source.Get("endSample")},
 				{"loopStart", mapped.source.Get("loopStart")}, {"loopEnd", mapped.source.Get("loopEnd")},
 				{"lowKey", strconv.Itoa(key)}, {"highKey", "-1"},

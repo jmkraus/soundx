@@ -22,13 +22,14 @@ Use `go run . -h` for flags. `-ignore-zone-gain` is retained as a deprecated no-
 ## Conversion policy
 
 - Copies referenced sample bytes unchanged; generates a fresh package ID.
-- Supports single-key zones with matching root/trigger keys and multiple velocity layers per pad.
+- Supports single-key zones (`lowKey == highKey`) and multiple velocity layers per pad.
+- Maps differing source root notes to `fixPitch = rootNote - lowKey` in semitones, keeping lowKey/highKey as the sole trigger key. Each adjustment is reported as a `Hint:`; equal notes retain `fixPitch="0"`.
 - Preserves exact tuning, loop-point and gain text after validation.
 - Repairs ordinary overlapping velocity ranges at their midpoint, with warnings.
 - Places common explicit gain on the pad Layer; retains mixed/partial gains on individual Zones, with a playback-verification warning.
 - Applies explicit Impact defaults, not SampleOne effects/envelopes or global parameters.
 
-**Studio One/Impact playback is not certified.** In particular, mixed zone gains, looping, tuning and choke-group behavior still need in-DAW checks.
+**Studio One/Impact playback is not certified.** In particular, root-note pitch mapping, mixed zone gains, looping, tuning and choke-group behavior still need in-DAW checks.
 
 ## Layout
 
