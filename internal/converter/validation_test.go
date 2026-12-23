@@ -7,7 +7,12 @@ import (
 
 func TestUnsupportedMappings(t *testing.T) {
 	for _, tc := range []struct{ name, old, replacement, message string }{
-		{"key range", `highKey="36"`, `highKey="37"`, "single-key"},
+		{"reversed key range", `highKey="36"`, `highKey="35"`, "reversed key range"},
+		{"missing low key", `lowKey="36"`, "", "Zone.lowKey must be an integer"},
+		{"missing high key", `highKey="36"`, "", "Zone.highKey must be an integer"},
+		{"invalid high key", `highKey="36"`, `highKey="bad"`, "Zone.highKey must be an integer"},
+		{"negative low key", `lowKey="36"`, `lowKey="-1"`, "0..127"},
+		{"high key overflow", `highKey="36"`, `highKey="128"`, "0..127"},
 		{"missing root", `rootNote="36"`, "", "Zone.rootNote must be an integer"},
 		{"invalid root", `rootNote="36"`, `rootNote="invalid"`, "Zone.rootNote must be an integer"},
 		{"negative root", `rootNote="36"`, `rootNote="-1"`, "0..127"},

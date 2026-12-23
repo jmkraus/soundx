@@ -64,10 +64,11 @@ func validateZone(source fs.FS, z *soundx.Element, packageID string) (int, mappe
 		}
 		values[name] = v
 	}
-	key := values["lowKey"]
-	if key != values["highKey"] {
-		return 0, result, errors.New("only single-key zones with lowKey equal to highKey are supported; key ranges need further Impact examples")
+	if values["lowKey"] > values["highKey"] {
+		return 0, result, errors.New("reversed key range: lowKey must not exceed highKey")
 	}
+	// MIDI keys are non-negative integers, so +1 implements ceiling exactly.
+	key := (values["lowKey"] + values["highKey"] + 1) / 2
 	if values["lowVelo"] > values["highVelo"] {
 		return 0, result, errors.New("reversed velocity range")
 	}
@@ -104,7 +105,7 @@ func validateZone(source fs.FS, z *soundx.Element, packageID string) (int, mappe
 	if !info.Mode().IsRegular() {
 		return 0, result, fmt.Errorf("sample %q is not a regular file", name)
 	}
-	return key, mappedZone{source: z, file: name, low: values["lowVelo"], high: values["highVelo"], pitch: key - values["rootNote"], gain: gain}, nil
+	return key, mappedZone{source: z, file: name, low: values["lowVelo"], high: values["highVelo"], pitch: key - values["rootNote"], gain: gain, keyRange: values["lowKey"] != values["highKey"]}, nil
 }
 
 func validateZoneChildren(z *soundx.Element) (*soundx.Element, string, error) {

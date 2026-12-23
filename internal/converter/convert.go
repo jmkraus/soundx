@@ -14,12 +14,13 @@ import (
 )
 
 type mappedZone struct {
-	source *soundx.Element
-	file   string
-	low    int
-	high   int
-	pitch  int    // Semitones: the single trigger key minus source rootNote.
-	gain   string // Exact source value; empty means no explicit offset.
+	source   *soundx.Element
+	file     string
+	low      int
+	high     int
+	pitch    int    // Semitones: the single trigger key minus source rootNote.
+	gain     string // Exact source value; empty means no explicit offset.
+	keyRange bool   // Source key range was collapsed to its ceiling midpoint.
 }
 
 // Result contains the package contents and a summary for callers such as the CLI.
@@ -32,9 +33,10 @@ type Result struct {
 	Hints    []string
 }
 
-// Convert preserves zone tuning, loop points and gain metadata, and repairs
-// velocity overlaps. Unsupported semantics fail rather than silently changing
-// the sound. Source files are never modified.
+// Convert collapses key ranges to ceiling-midpoint triggers, preserves zone
+// tuning, loop points and gain metadata, and repairs velocity overlaps.
+// Unsupported semantics fail rather than silently changing the sound.
+// Source files are never modified.
 func Convert(source fs.FS) (*Result, error) {
 	meta, err := soundx.ReadXML(source, "metainfo.xml")
 	if err != nil {
@@ -73,7 +75,9 @@ func Convert(source fs.FS) (*Result, error) {
 			warnings = append(warnings, fmt.Sprintf("corrected %d overlapping velocity boundaries on MIDI key %d using midpoint splits; sample selection within overlaps has changed", corrected, key))
 		}
 		for _, zone := range byKey[key] {
-			if zone.pitch != 0 {
+			if zone.keyRange {
+				hints = append(hints, fmt.Sprintf("sample %q: source rootNote=%s, key range %s..%s collapsed to ceiling midpoint %d -> Layer wave/transpose=\"%d\" (%+d semitones); sole trigger MIDI key %d", zone.file, zone.source.Get("rootNote"), zone.source.Get("lowKey"), zone.source.Get("highKey"), key, zone.pitch, zone.pitch, key))
+			} else if zone.pitch != 0 {
 				hints = append(hints, fmt.Sprintf("sample %q: source rootNote=%s, lowKey=highKey=%d -> Layer wave/transpose=\"%d\" (%+d semitones); sole trigger MIDI key %d", zone.file, zone.source.Get("rootNote"), key, zone.pitch, zone.pitch, key))
 			}
 		}

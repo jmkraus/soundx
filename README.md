@@ -30,9 +30,9 @@ Use `go run . -h` for flags. `-ignore-zone-gain` is retained as a deprecated no-
 ## Conversion policy
 
 - Copies referenced sample bytes unchanged; generates a fresh package ID.
-- Supports single-key zones (`lowKey == highKey`) and multiple velocity layers per pad.
-- Maps differing source root notes to a Layer `wave/transpose` offset of `lowKey - rootNote` semitones, preserving existing parameter offsets. Zones retain `fixPitch="0"`, and lowKey/highKey remains the sole trigger key. Each adjustment is reported as a `Hint:`.
-- Rejects pads whose zones require different transpose offsets, including a mix of zero and nonzero offsets. A pad can have only one shared Layer transpose.
+- Supports single-key zones and key ranges. Ranges collapse to one trigger key at `ceil((lowKey + highKey) / 2)`; multiple velocity layers per pad are supported.
+- Calculates Layer `wave/transpose` as `triggerKey - rootNote` semitones, preserving existing parameter offsets and keeping Zone `fixPitch="0"`. Each pitch adjustment or range collapse is reported as a `Hint:`.
+- Rejects reversed key ranges and pads whose zones require different transpose offsets, including a mix of zero and nonzero offsets. A pad can have only one shared Layer transpose.
 - Preserves exact tuning, loop-point and gain text after validation.
 - Repairs ordinary overlapping velocity ranges at their midpoint, with warnings.
 - Places common explicit gain on the pad Layer; retains mixed/partial gains on individual Zones, with a playback-verification warning.
