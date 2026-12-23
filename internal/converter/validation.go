@@ -104,7 +104,7 @@ func validateZone(source fs.FS, z *soundx.Element, packageID string) (int, mappe
 	if !info.Mode().IsRegular() {
 		return 0, result, fmt.Errorf("sample %q is not a regular file", name)
 	}
-	return key, mappedZone{source: z, file: name, low: values["lowVelo"], high: values["highVelo"], pitch: values["rootNote"] - key, gain: gain}, nil
+	return key, mappedZone{source: z, file: name, low: values["lowVelo"], high: values["highVelo"], pitch: key - values["rootNote"], gain: gain}, nil
 }
 
 func validateZoneChildren(z *soundx.Element) (*soundx.Element, string, error) {

@@ -18,7 +18,7 @@ type mappedZone struct {
 	file   string
 	low    int
 	high   int
-	pitch  int    // Semitones: source rootNote minus the single trigger key.
+	pitch  int    // Semitones: the single trigger key minus source rootNote.
 	gain   string // Exact source value; empty means no explicit offset.
 }
 
@@ -59,7 +59,13 @@ func Convert(source fs.FS) (*Result, error) {
 	}
 	var warnings, hints []string
 	for key := 0; key <= 127; key++ {
-		corrected, err := repairVelocityOverlaps(byKey[key])
+		zones := byKey[key]
+		for i := 1; i < len(zones); i++ {
+			if zones[i].pitch != zones[0].pitch {
+				return nil, fmt.Errorf("MIDI key %d has conflicting transpose offsets: sample %q requires %+d semitones, sample %q requires %+d; Impact Layer wave/transpose requires one shared offset for all zones on a pad", key, zones[0].file, zones[0].pitch, zones[i].file, zones[i].pitch)
+			}
+		}
+		corrected, err := repairVelocityOverlaps(zones)
 		if err != nil {
 			return nil, fmt.Errorf("velocity zones on MIDI key %d: %w", key, err)
 		}
@@ -68,7 +74,7 @@ func Convert(source fs.FS) (*Result, error) {
 		}
 		for _, zone := range byKey[key] {
 			if zone.pitch != 0 {
-				hints = append(hints, fmt.Sprintf("sample %q: source rootNote=%s, lowKey=highKey=%d -> fixPitch=\"%d\" (%+d semitones); sole trigger MIDI key %d", zone.file, zone.source.Get("rootNote"), key, zone.pitch, zone.pitch, key))
+				hints = append(hints, fmt.Sprintf("sample %q: source rootNote=%s, lowKey=highKey=%d -> Layer wave/transpose=\"%d\" (%+d semitones); sole trigger MIDI key %d", zone.file, zone.source.Get("rootNote"), key, zone.pitch, zone.pitch, key))
 			}
 		}
 	}

@@ -13,14 +13,16 @@ import (
 
 func TestRootNotePitchMapping(t *testing.T) {
 	for _, tc := range []struct{ root, key, pitch int }{
-		{45, 43, 2}, // A above G: user-requested positive sign.
-		{41, 43, -2},
+		{45, 43, -2}, // Root above trigger: transpose down.
+		{41, 43, 2},
+		{64, 36, -28},
+		{36, 64, 28},
 		{36, 36, 0},
-		{127, 0, 127},
-		{0, 127, -127},
+		{127, 0, -127},
+		{0, 127, 127},
 		// Differing notes observed in Root-Note-Example; no archive dependency.
-		{48, 45, 3}, {50, 47, 3}, {45, 48, -3}, {47, 50, -3},
-		{56, 54, 2}, {54, 55, -1}, {55, 56, -1}, {80, 79, 1}, {79, 80, -1},
+		{48, 45, -3}, {50, 47, -3}, {45, 48, 3}, {47, 50, 3},
+		{56, 54, -2}, {54, 55, 1}, {55, 56, 1}, {80, 79, -1}, {79, 80, 1},
 	} {
 		t.Run(fmt.Sprintf("root%d_key%d", tc.root, tc.key), func(t *testing.T) {
 			source := fixture(t)
@@ -49,7 +51,7 @@ func TestRootNotePitchMapping(t *testing.T) {
 					t.Fatal("unchanged pitch should not produce hints")
 				}
 			} else {
-				want := fmt.Sprintf("sample %q: source rootNote=%d, lowKey=highKey=%d -> fixPitch=\"%d\" (%+d semitones); sole trigger MIDI key %d", "csnr_on_01.flac", tc.root, tc.key, tc.pitch, tc.pitch, tc.key)
+				want := fmt.Sprintf("sample %q: source rootNote=%d, lowKey=highKey=%d -> Layer wave/transpose=\"%d\" (%+d semitones); sole trigger MIDI key %d", "csnr_on_01.flac", tc.root, tc.key, tc.pitch, tc.pitch, tc.key)
 				if len(result.Hints) != 1 || result.Hints[0] != want {
 					t.Fatalf("unexpected hints: %v", result.Hints)
 				}
@@ -67,11 +69,21 @@ func TestRootNotePitchMapping(t *testing.T) {
 					}
 					continue
 				}
-				if zones == nil || len(zones.Children) != 1 || gainValue(t, pad) != "-2.9500000476837158203125" {
+				if zones == nil || len(zones.Children) != 1 || offsetValue(t, pad, "wave-amp", "dbOffset") != "-2.9500000476837158203125" {
 					t.Fatal("sample or gain lost")
 				}
+				wantTranspose, wantOffsets := "", 1
+				if tc.pitch != 0 {
+					wantTranspose, wantOffsets = strconv.Itoa(tc.pitch), 2
+				}
+				if offsetValue(t, pad, "wave", "transpose") != wantTranspose || len(pad.Child("List", "param-offsets").Children) != wantOffsets {
+					t.Fatal("incorrect Layer offsets")
+				}
 				out := zones.Children[0]
-				if out.Get("fixPitch") != strconv.Itoa(tc.pitch) || out.Get("rootNote") != "0" || out.Get("lowKey") != strconv.Itoa(tc.key) || out.Get("highKey") != "-1" || out.Get("singleKeyMode") != "1" {
+				if out.Child("List", "param-offsets") != nil {
+					t.Fatal("shared offsets must not be duplicated on zones")
+				}
+				if out.Get("fixPitch") != "0" || out.Get("rootNote") != "0" || out.Get("lowKey") != strconv.Itoa(tc.key) || out.Get("highKey") != "-1" || out.Get("singleKeyMode") != "1" {
 					t.Fatal("incorrect pitch or single-key mapping")
 				}
 				for _, attr := range []string{"tune", "loopStart", "loopEnd", "startSample", "endSample", "lowVelo", "highVelo"} {
@@ -96,15 +108,14 @@ func TestRootNotePitchMapping(t *testing.T) {
 	}
 }
 
-func TestPitchStaysWithZoneThroughVelocityRepair(t *testing.T) {
+func TestSharedPitchThroughVelocityRepair(t *testing.T) {
 	source := fixture(t)
 	program := mustParse(t, source["program.xml"].Data)
 	list := program.Child("List", "layers").Children[0].Child("List", "zones")
 	list.Children = list.Children[:3]
-	roots := []string{"38", "35", "36"}
 	gains := []string{"-3.3", "0.1", "-0.0"}
 	for i, zone := range list.Children {
-		zone.Set("rootNote", roots[i])
+		zone.Set("rootNote", "38")
 		zone.Children = append(zone.Children, gainOffsets(gains[i]))
 	}
 	list.Children[0].Set("highVelo", "50")
@@ -118,15 +129,20 @@ func TestPitchStaysWithZoneThroughVelocityRepair(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Pads != 1 || len(result.Hints) != 2 || len(result.Warnings) != 2 {
+	if result.Pads != 1 || len(result.Hints) != 3 || len(result.Warnings) != 2 {
 		t.Fatal("wrong pad count or diagnostics")
 	}
-	zones := sourceZones(mustParse(t, result.Contents.XML["program.xml"]))
-	for i, pitch := range []string{"2", "-1", "0"} {
-		if zones[i].Get("fixPitch") != pitch || gainValue(t, zones[i]) != gains[i] || !strings.HasSuffix(zones[i].Child("Attributes", "file").Get("url"), fmt.Sprintf("/csnr_on_%02d.flac", i+1)) {
+	output := mustParse(t, result.Contents.XML["program.xml"])
+	pad := output.Child("List", "layers").Children[0]
+	if offsetValue(t, pad, "wave", "transpose") != "-2" || len(pad.Child("List", "param-offsets").Children) != 1 {
+		t.Fatal("shared transpose must be written once on the Layer")
+	}
+	zones := sourceZones(output)
+	for i := range zones {
+		if zones[i].Get("fixPitch") != "0" || gainValue(t, zones[i]) != gains[i] || !strings.HasSuffix(zones[i].Child("Attributes", "file").Get("url"), fmt.Sprintf("/csnr_on_%02d.flac", i+1)) {
 			t.Fatal("sorting detached pitch/gain/sample association")
 		}
-		if i < 2 && !strings.Contains(result.Hints[i], fmt.Sprintf("csnr_on_%02d.flac", i+1)) {
+		if !strings.Contains(result.Hints[i], fmt.Sprintf("csnr_on_%02d.flac", i+1)) {
 			t.Fatal("hint order differs from sorted zones")
 		}
 	}
